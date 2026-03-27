@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildlife Wonders · numbered gallery & table · visionaries</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #4CAF50;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(76, 175, 80, 0.2);
+            border-bottom: 2px solid #4CAF50;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4CAF50;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #4CAF50;
+            color: #000000;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            border: 1px solid #4CAF50;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #4CAF50;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #cccccc;
+        }
+        
+        /* Section Styling */
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: rgba(20, 20, 20, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+        
+        h2 {
+            color: #4CAF50;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        /* Animal Gallery */
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .animal-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s;
+            background-color: rgba(30, 30, 30, 0.9);
+            border: 1px solid #333;
+            position: relative;
+        }
+        
+        .animal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.2);
+            border-color: #4CAF50;
+        }
+        
+        .animal-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid #4CAF50;
+        }
+        
+        .animal-info {
+            padding: 1.5rem;
+        }
+        
+        .animal-info h3 {
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .animal-info p {
+            color: #bbbbbb;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .video-link {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: #000000;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .video-link:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+        }
+        
+        /* Table Styling */
+        .table-section {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            border: 1px solid #333;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            border-right: 1px solid #333;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(40, 40, 40, 0.9);
+        }
+        
+        tr:nth-child(odd) {
+            background-color: rgba(30, 30, 30, 0.9);
+        }
+        
+        tr:hover {
+            background-color: rgba(60, 60, 60, 0.9);
+        }
+        
+        td {
+            color: #cccccc;
+        }
+        
+        .table-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .table-nav-link {
+            background-color: #4CAF50;
+            color: #000000;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .table-nav-link:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        
+        /* About & Contact */
+        .about-content, .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background-color: rgba(40, 40, 40, 0.9);
+            color: #ffffff;
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        .contact-form button {
+            background-color: #4CAF50;
+            color: #000000;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .contact-form button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #4CAF50;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid #4CAF50;
+        }
+        
+        footer p {
+            color: #cccccc;
+            margin: 0.5rem 0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem;
+            }
+            
+            .animal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Hide sections by default */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        /* Intro text styling */
+        .intro p {
+            color: #bbbbbb;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #4CAF50;
+            color: #000000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 99;
+        }
+        
+        .back-to-top:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+        }
+
+        /* ---------- list styling ---------- */
+        ul, ol {
+            margin: 1.2rem 0 1.5rem 0;
+            padding-left: 2rem;
+            color: #dddddd;
+        }
+        li {
+            margin-bottom: 0.6rem;
+            line-height: 1.5;
+        }
+        ul {
+            list-style-type: disc;
+        }
+        ol {
+            list-style-type: decimal;
+        }
+        ul li::marker, ol li::marker {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .intro h3, .about-content h3 {
+            color: #4CAF50;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+        /* small badge for gallery numbering (optional, but we already put numbers in titles) */
+        .gallery-number {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Wildlife Wonders</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#gallery" class="nav-link">Animal Gallery</a></li>
+                <li><a href="#table" class="nav-link">Animal Table</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Back to top button -->
+    <a href="#home" class="back-to-top">↑</a>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Home Section (unchanged) -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <h1>Discover the Wild World</h1>
+                <p>Explore amazing wildlife from around the globe. Learn about animals, watch fascinating videos, and discover conservation efforts to protect our planet's incredible biodiversity.</p>
+            </div>
+            
+            <div class="intro">
+                <h2>Welcome to Wildlife Wonders</h2>
+                <p>Our planet is home to an incredible diversity of animal species, each uniquely adapted to their environment. From the dense rainforests to the vast oceans, wildlife continues to inspire and amaze us.</p>
+                <p>Use this website to explore animal profiles, watch educational videos, and learn how you can help protect wildlife for future generations.</p>
+                <p>Click on the navigation menu above to explore different sections of our website.</p>
+                
+                <h3>✨ What you'll find here:</h3>
+                <ul>
+                    <li><strong>In-depth animal profiles</strong> with photos and key facts</li>
+                    <li><strong>Curated wildlife videos</strong> – direct links to YouTube</li>
+                    <li><strong>Conservation status</strong> for each species</li>
+                    <li><strong>Ways to get involved</strong> and protect natural habitats</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Animal Gallery Section (with numbered cards) -->
+        <section id="gallery" class="page-section">
+            <h2>Animal Gallery</h2>
+            <p>Click on the video links to watch amazing wildlife footage on YouTube!</p>
+            
+            <div class="animal-grid">
+                <!-- Animal Card 1 (numbered) -->
+                <div class="animal-card">
+                    <img src="lion.jpg" alt="Lion">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">1.</span> African Lion</h3>
+                        <p>The African lion is a majestic big cat found in sub-Saharan Africa. Known as the "king of the jungle," lions live in social groups called prides.</p>
+                        <a href="https://www.youtube.com/watch?v=OMkEVX23BdM" target="_blank" class="video-link">Watch Lion Video</a>
+                    </div>
+                </div>
+                
+                <!-- Animal Card 2 -->
+                <div class="animal-card">
+                    <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Elephant">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">2.</span> African Elephant</h3>
+                        <p>The largest land animal on Earth, African elephants are highly intelligent and live in matriarchal family groups.</p>
+                        <a href="https://www.youtube.com/watch?v=Aw6GkiCvcWs" target="_blank" class="video-link">Watch Elephant Video</a>
+                    </div>
+                </div>
+                
+                <!-- Animal Card 3 -->
+                <div class="animal-card">
+                    <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Panda">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">3.</span> Giant Panda</h3>
+                        <p>Native to China, the giant panda is a bear species known for its distinctive black-and-white coat and diet consisting almost exclusively of bamboo.</p>
+                        <a href="https://www.youtube.com/watch?v=dqT-UlYlg1s" target="_blank" class="video-link">Watch Panda Video</a>
+                    </div>
+                </div>
+                
+                <!-- Animal Card 4 -->
+                <div class="animal-card">
+                    <img src="tiger.jpg" alt="Tiger">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">4.</span> Bengal Tiger</h3>
+                        <p>The Bengal tiger is the most numerous tiger subspecies, found primarily in India. It's known for its beautiful orange coat with black stripes.</p>
+                        <a href="https://youtu.be/Ly1RNQTNfUg" target="_blank" class="video-link">Watch Tiger Video</a>
+                    </div>
+                </div>
+                
+                <!-- Animal Card 5 -->
+                <div class="animal-card">
+                    <img src="https://images.unsplash.com/photo-1551085254-e96b210db58a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Penguin">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">5.</span> Emperor Penguin</h3>
+                        <p>The tallest and heaviest of all living penguin species, emperor penguins are native to Antarctica and famous for their incredible breeding journey.</p>
+                        <a href="https://www.youtube.com/watch?v=MfstYSUscBc" target="_blank" class="video-link">Watch Penguin Video</a>
+                    </div>
+                </div>
+                
+                <!-- Animal Card 6 -->
+                <div class="animal-card">
+                    <img src="dolphin.jpg" alt="Dolphin">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">6.</span> Bottlenose Dolphin</h3>
+                        <p>Highly intelligent marine mammals known for their playful behavior, bottlenose dolphins are found in warm and temperate seas worldwide.</p>
+                        <a href="https://youtu.be/CL9K2t00_Ds" target="_blank" class="video-link">Watch Dolphin Video</a>
+                    </div>
+                </div>
+                <!-- Animal Card 7 -->
+                <div class="animal-card">
+                    <img src="squirel.jpg" alt="Squirrel">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">7.</span> Squirrel</h3>
+                        <p>Small to medium-sized mammals known for their bushy tails and ability to climb trees. Squirrels are found in various habitats worldwide.</p>
+                        <a href="https://youtu.be/a9Qex0tKmk8" target="_blank" class="video-link">Watch Squirrel Video</a>
+                    </div>
+                </div>
+                <!-- Animal Card 8 -->
+                <div class="animal-card">
+                    <img src="parrot.jpg" alt="Parrot">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">8.</span> Parrot</h3>
+                        <p>Highly intelligent birds known for their colorful plumage and ability to mimic human speech. Parrots are found in tropical and subtropical regions worldwide.</p>
+                        <a href="https://youtu.be/dcus6S8pjQc" target="_blank" class="video-link">Watch Parrot Video</a>
+                    </div>
+                </div>
+                <!-- Animal Card 9 -->
+                 <div class="animal-card">
+                    <img src="mallard.jpg" alt="Mallard Duck">
+                    <div class="animal-info">
+                        <h3><span class="gallery-number">9.</span> Mallard Duck</h3>
+                        <p>Commonly found in parks and wetlands, mallard ducks are known for their distinctive green head and brown body. They are highly adaptable and widespread.</p>
+                        <a href="https://youtu.be/qa1FSN5ejEo" target="_blank" class="video-link">Watch Mallard Video</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Table Section (with new # column) -->
+        <section id="table" class="page-section">
+            <h2>Wild Animals Information Table</h2>
+            <p>Explore detailed information about various wild animals in the table below. Each row is numbered for easy reference.</p>
+            
+            <!-- Top anchor point -->
+            <a id="top"></a>
+            
+            <!-- Bottom link at the TOP of the table -->
+            <div class="table-navigation">
+                <a href="#bottom" class="table-nav-link">Go to Bottom of Table</a>
+            </div>
+            
+            <div class="table-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th> <!-- new numbered column -->
+                            <th>Animal</th>
+                            <th>Habitat</th>
+                            <th>Diet</th>
+                            <th>Average Lifespan</th>
+                            <th>Conservation Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>African Elephant</strong></td>
+                            <td>Savannas, Forests</td>
+                            <td>Herbivore (Grasses, Leaves)</td>
+                            <td>60-70 years</td>
+                            <td>Vulnerable</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Bengal Tiger</strong></td>
+                            <td>Forests, Mangroves</td>
+                            <td>Carnivore (Deer, Wild Boar)</td>
+                            <td>8-10 years (wild)</td>
+                            <td>Endangered</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Grizzly Bear</strong></td>
+                            <td>Forests, Mountains</td>
+                            <td>Omnivore (Fish, Berries, Small Mammals)</td>
+                            <td>20-25 years</td>
+                            <td>Least Concern</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Giant Panda</strong></td>
+                            <td>Bamboo Forests</td>
+                            <td>Herbivore (Bamboo)</td>
+                            <td>20 years (wild)</td>
+                            <td>Vulnerable</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>African Lion</strong></td>
+                            <td>Savannas, Grasslands</td>
+                            <td>Carnivore (Zebra, Wildebeest)</td>
+                            <td>10-14 years (wild)</td>
+                            <td>Vulnerable</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Gray Wolf</strong></td>
+                            <td>Forests, Tundra</td>
+                            <td>Carnivore (Elk, Deer, Small Mammals)</td>
+                            <td>6-8 years (wild)</td>
+                            <td>Least Concern</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><strong>Polar Bear</strong></td>
+                            <td>Arctic Ice</td>
+                            <td>Carnivore (Seals)</td>
+                            <td>20-25 years</td>
+                            <td>Vulnerable</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><strong>Mountain Gorilla</strong></td>
+                            <td>Montane Forests</td>
+                            <td>Herbivore (Leaves, Stems, Fruit)</td>
+                            <td>35-40 years</td>
+                            <td>Endangered</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td><strong>Bald Eagle</strong></td>
+                            <td>Lakes, Rivers, Coastlines</td>
+                            <td>Carnivore (Fish, Small Mammals)</td>
+                            <td>20 years (wild)</td>
+                            <td>Least Concern</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td><strong>Kangaroo</strong></td>
+                            <td>Grasslands, Woodlands</td>
+                            <td>Herbivore (Grasses, Leaves)</td>
+                            <td>6-8 years (wild)</td>
+                            <td>Least Concern</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Bottom anchor point -->
+            <a id="bottom"></a>
+            
+            <!-- Top link at the BOTTOM of the table -->
+            <div class="table-navigation">
+                <a href="#top" class="table-nav-link">Go to Top of Table</a>
+            </div>
+        </section>
+
+        <!-- About Section (unchanged, but kept for context) -->
+        <section id="about" class="page-section">
+            <h2>About Wildlife Wonders</h2>
+            <div class="about-content">
+                <div>
+                    <h3>Our Mission</h3>
+                    <p>Wildlife Wonders is dedicated to educating people about the incredible diversity of animal life on our planet. We believe that through knowledge and appreciation, we can inspire action to protect endangered species and preserve natural habitats.</p>
+                    <p>Our website provides accessible information about wildlife, conservation status, and ways you can make a difference.</p>
+                    
+                    <h3>📋 Simple steps to protect wildlife:</h3>
+                    <ol>
+                        <li>Learn about endangered species in your region and share that knowledge.</li>
+                        <li>Support wildlife-friendly policies and conservation organisations.</li>
+                        <li>Reduce plastic waste – it endangers marine life worldwide.</li>
+                        <li>Respect natural habitats: stay on trails and never feed wild animals.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>Why Wildlife Matters</h3>
+                    <p>Every species plays a vital role in maintaining the balance of ecosystems. From pollinating plants to controlling pests, wildlife provides essential services that support life on Earth.</p>
+                    <p>By protecting wildlife, we protect our own future and ensure that generations to come can experience the wonder of our natural world.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (with bulleted list of visionaries) -->
+        <section id="contact" class="page-section">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div>
+                    <h3>Get in Touch</h3>
+                    <p>Have questions about wildlife? Want to suggest an animal for our gallery? We'd love to hear from you!</p>
+                    <p><strong>Email:</strong> info@wildlifewonders.com</p>
+                    <p><strong>Phone:</strong> (+254) 7123-4567</p>
+                    <p><strong>Address:</strong> 123 Nature Way, Conservation City, Earth</p>
+                    
+                    <!-- ===== ADDED BULLETED LIST WITH VISIONARIES ===== -->
+                    <h3>🌟 Our Visionaries</h3>
+                    <ul>
+                        <li><strong>Reubens</strong> – co‑founder & wildlife biologist</li>
+                        <li><strong>Bevon</strong> – conservation strategist</li>
+                        <li><strong>Amos</strong> – digital storyteller</li>
+                    </ul>
+                    <!-- =============================================== -->
+                </div>
+                <div>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea rows="5" placeholder="Your Message" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Wildlife Wonders. All rights reserved.</p>
+        <p>Made with ❤️ for nature lovers everywhere.</p>
+    </footer>
+
+    <script>
+        // Simple page navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // Add click event to each link
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the target section ID
+                    const targetId = this.getAttribute('href');
+                    
+                    // Hide all sections
+                    document.querySelectorAll('.page-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Show the target section
+                    document.querySelector(targetId).classList.add('active');
+                    
+                    // Update active nav link
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Scroll to top of page
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Handle table navigation links
+            const tableLinks = document.querySelectorAll('.table-nav-link');
+            tableLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the target anchor ID
+                    const targetId = this.getAttribute('href');
+                    
+                    // If we're not on the table page, switch to it first
+                    if (!document.getElementById('table').classList.contains('active')) {
+                        // Switch to table page
+                        document.querySelectorAll('.page-section').forEach(section => {
+                            section.classList.remove('active');
+                        });
+                        document.getElementById('table').classList.add('active');
+                        
+                        // Update active nav link
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        document.querySelector('a[href="#table"]').classList.add('active');
+                        
+                        // Scroll to top of page
+                        setTimeout(() => {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }, 100);
+                    } else {
+                        // Scroll to the anchor
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Back to top button functionality
+            const backToTopBtn = document.querySelector('.back-to-top');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopBtn.style.display = 'flex';
+                } else {
+                    backToTopBtn.style.display = 'none';
+                }
+            });
+            
+            // Form submission
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    contactForm.reset();
+                });
+            }
+            
+            // Set initial state for back to top button
+            backToTopBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
